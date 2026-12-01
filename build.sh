@@ -74,7 +74,8 @@ sendTSOMsg 'Saving the job output...                            ';
 . ./SaveJobInfo.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
 # Build RCA and Run regression suite 
 sendTSOMsg 'Building the RCA and running the regression suite...';             
-. ./BuildRCApps.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
+# ./BuildRCApps.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
+{ { . ./CopyRCAppsOnly.sh | tee -a "$out_log"; } 3>&1 1>&2 2>&3 | tee -a "$err_log"; } 3>&1 1>&2 2>&3;
 # Generate Tag scripts
 sendTSOMsg 'Generating the tag scripts and JCL...               ';             
 . ./GenTag.sh  > >(tee -a $out_log);

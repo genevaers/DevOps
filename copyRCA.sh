@@ -40,7 +40,8 @@ sendTSOMsg 'Cloning the RCA repository...                       ';
 . ./CloneRCAonly.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
 # Copy built RCA to jar directory
 sendTSOMsg 'Copying the RCA to the RCA jar directory';             
-. ./CopyRCAppsOnly.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
+# . ./CopyRCAppsOnly.sh  2> >(tee -a $err_log) > >(tee -a $out_log);
+{ { . ./CopyRCAppsOnly.sh | tee -a "$out_log"; } 3>&1 1>&2 2>&3 | tee -a "$err_log"; } 3>&1 1>&2 2>&3;
 echo "$(date) ${BASH_SOURCE##*/} RCA Copy process completed" | tee -a $out_log ;
 }
 
